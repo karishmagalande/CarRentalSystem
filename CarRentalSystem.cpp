@@ -1,4 +1,10 @@
-
+/*
+ * Car rental system (console, C++).
+ * Admin: view the five cars and change their hourly fare.
+ * User:  hire a car by entering name, mobile number and hours; the bill is
+ *        hourly fare x hours. A hired car shows as reserved afterwards.
+ */
+#include<string>
 #include<iostream>
 using namespace std;
 class Car
@@ -118,11 +124,11 @@ public:
 		do
 		{
 			cout<<"\nSelect Car of which details are to be updated::";
-			cout<<"\n1.PRESS 1 TO HIRE SWIFT.";
-			cout<<"\n2.PRESS 2 TO HIRE ALTO.";
-			cout<<"\n3.PRESS 3 TO HIRE INNOVA";
-			cout<<"\n4.PRESS 4 TO HIRE DUSTER";
-			cout<<"\n5.PRESS 5 TO HIRE i10";
+			cout<<"\n1.SWIFT";
+			cout<<"\n2.ALTO";
+			cout<<"\n3.INNOVA";
+			cout<<"\n4.DUSTER";
+			cout<<"\n5.i10";
 			cout<<"\n6.Exit";
 			cin>>choice;
 			switch(choice)
@@ -165,8 +171,8 @@ public:
 int main()
 {
     Admin a;
-    Car c;
-	int ch1,ch2,ch3,ch4,ch5;
+    Car &c = a.c;     // admin and user share the same cars, so fare changes apply to new bookings
+	int ch1,ch2,ch3,ch4;
 	do
 	{
 		cout<<"\n-----CAR RENTAL SERVICES-----";
@@ -213,7 +219,7 @@ int main()
             			cout<<"\n-----CAR RENTAL SERVICES-----";
             			cout<<"\n1.HIRE CAR.";
             			cout<<"\n2.DISPLAY AVAILABLE CAR AND FARE DETAILS.";
-            			cout<<"\n2.EXIT";
+            			cout<<"\n3.EXIT";
             			cout<<"\nEnter your choice:";
             			cin>>ch3;
             			switch(ch3)
@@ -248,7 +254,7 @@ int main()
             										if(c.reserve[1]==0)
             									    {
             											c.accept();
-            									    	c.calculateFare(1);
+            									    	c.calculateFare(2);
             									    }
             									    else
             									    {
@@ -260,7 +266,7 @@ int main()
             										if(c.reserve[2]==0)
             									    {
             									    	c.accept();
-            									    	c.calculateFare(1);
+            									    	c.calculateFare(3);
             									    }
             									    else
             									    {
@@ -271,7 +277,7 @@ int main()
             										if(c.reserve[3]==0)
             									    {
             									    	c.accept();
-            									    	c.calculateFare(3);
+            									    	c.calculateFare(4);
             									    }
             									    else
             									    {
@@ -283,7 +289,7 @@ int main()
             										if(c.reserve[4]==0)
             									    {
             									    	c.accept();
-            									    	c.calculateFare(4);
+            									    	c.calculateFare(5);
             									    }
             									    else
             									    {
@@ -304,162 +310,24 @@ int main()
             				case 2:
             					a.displayCarDetails();
             					break;
-            					break;
 
-            				case 3: cout<<"\nThankyou!";
+            				case 3: cout<<"\nThank you!";
+            					break;
+            				default:
+            					cout<<"----Invalid choice----";
             					break;
             			}
             	}while(ch3!=3);
             	break;
 
+			case 3:
+				cout<<"\nThank you!\n";
+				break;
 
-			}while(ch2!=3);
+			default:
+				cout<<"----Invalid choice----";
+				break;
+			}
 		}while(ch1!=3);
 	return 0;
 }
-/*
- *
------CAR RENTAL SERVICES-----
-1.ADMIN.
-2.USER.
-3.EXIT
-Enter your choice:1
-
------CAR RENTAL SERVICES-----
-1.VIEW AVAILABLE CARS.
-2.UPDATE FARE DETAILS.
-3.EXIT
-Enter your choice:1
-NAME	SEATS	PRICE
-SWIFT	4	200
-ALTO	4	100
-INNOVA	6	500
-DUSTER	6	300
-i10	4	150
------CAR RENTAL SERVICES-----
-1.VIEW AVAILABLE CARS.
-2.UPDATE FARE DETAILS.
-3.EXIT
-Enter your choice:2
-Select Car of which details are to be updated::
-
-1.PRESS 1 TO HIRE SWIFT.
-2.PRESS 2 TO HIRE ALTO.
-3.PRESS 3 TO HIRE INNOVA
-4.PRESS 4 TO HIRE DUSTER
-5.PRESS 5 TO HIRE I10
-6.Exit3
-
-Enter new Fare::450
-NAME	SEATS	PRICE
-SWIFT	4	200
-ALTO	4	100
-INNOVA	6	450
-DUSTER	6	300
-i10	4	150Select Car of which details are to be updated::
-
-1.PRESS 1 TO HIRE SWIFT.
-2.PRESS 2 TO HIRE ALTO.
-3.PRESS 3 TO HIRE INNOVA
-4.PRESS 4 TO HIRE DUSTER
-5.PRESS 5 TO HIRE I10
-6.Exit6
-Back to Main Menu
------CAR RENTAL SERVICES-----
-1.VIEW AVAILABLE CARS.
-2.UPDATE FARE DETAILS.
-3.EXIT
-Enter your choice:3
-
-Back to main menu.
------CAR RENTAL SERVICES-----
-1.ADMIN.
-2.USER.
-3.EXIT
-Enter your choice:2
-
------CAR RENTAL SERVICES-----
-1.HIRE CAR.
-2.DISPLAY AVAILABLE CAR AND FARE DETAILS.
-2.EXIT
-Enter your choice:1
-
------AVAILABLE CARS-----
-1.PRESS 1 TO HIRE SWIFT.
-2.PRESS 2 TO HIRE ALTO.
-3.PRESS 3 TO HIRE INNOVA
-4.PRESS 4 TO HIRE DUSTER
-5.PRESS 5 TO HIRE I10
-6.EXIT
-Enter your choice:4
-Car is reserved.
------AVAILABLE CARS-----
-1.PRESS 1 TO HIRE SWIFT.
-2.PRESS 2 TO HIRE ALTO.
-3.PRESS 3 TO HIRE INNOVA
-4.PRESS 4 TO HIRE DUSTER
-5.PRESS 5 TO HIRE I10
-6.EXIT
-Enter your choice:1
-
-----CAR RENTAL SERVICES----
-----DETAILS----
-ENTER CUSTOMER NAME::Prajakta
-
-ENTER MOBILE No.::986789586
-
-Enter Valid Number 9545254441
-
-Enter hours for which you want to rent car::2
- Car 1::
-
-Car Name::SWIFT
-Car Seats::4
-Car Price::200
-Customer Name::Prajakta
-Customer Mobile No.::9545254441
-Hours for which car is rented::2
-Total Fare::400
------AVAILABLE CARS-----
-1.PRESS 1 TO HIRE SWIFT.
-2.PRESS 2 TO HIRE ALTO.
-3.PRESS 3 TO HIRE INNOVA
-4.PRESS 4 TO HIRE DUSTER
-5.PRESS 5 TO HIRE I10
-6.EXIT
-Enter your choice:1
-Car is reserved.
------AVAILABLE CARS-----
-1.PRESS 1 TO HIRE SWIFT.
-2.PRESS 2 TO HIRE ALTO.
-3.PRESS 3 TO HIRE INNOVA
-4.PRESS 4 TO HIRE DUSTER
-5.PRESS 5 TO HIRE I10
-6.EXIT
-Enter your choice:6
-
-Back to User Menu.
------CAR RENTAL SERVICES-----
-1.HIRE CAR.
-2.DISPLAY AVAILABLE CAR AND FARE DETAILS.
-2.EXIT
-Enter your choice:2
-NAME	SEATS	PRICE
-SWIFT	4	200
-ALTO	4	100
-INNOVA	6	450
-DUSTER	6	300
-i10	4	150
------CAR RENTAL SERVICES-----
-1.HIRE CAR.
-2.DISPLAY AVAILABLE CAR AND FARE DETAILS.
-2.EXIT
-Enter your choice:3
-
-Thankyou!
------CAR RENTAL SERVICES-----
-1.ADMIN.
-2.USER.
-3.EXIT
-Enter your choice:3
- * */
